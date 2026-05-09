@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login</title>
+    <meta name="color-scheme" content="dark light" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="blob blob--1"></div>
+      <div class="blob blob--2"></div>
+      <div class="grain"></div>
+    </div>
+
+    <main class="shell">
+      <section class="card" aria-label="Login">
+        <header class="card__header">
+          <div class="brand">
+            <div class="brand__mark" aria-hidden="true"></div>
+            <div class="brand__text">
+              <div class="brand__title">Welcome back</div>
+              <div class="brand__subtitle">Sign in to continue</div>
+            </div>
+          </div>
+
+          <button class="themeToggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+            <span class="themeToggle__track" aria-hidden="true">
+              <span class="themeToggle__thumb" aria-hidden="true"></span>
+            </span>
+            <span class="themeToggle__label" id="themeLabel">Dark</span>
+          </button>
+        </header>
+
+        <form id="loginForm" class="form" novalidate>
+          <div class="field">
+            <label class="field__label" for="email">Email</label>
+            <div class="field__control">
+              <input
+                id="email"
+                name="email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                placeholder="name@example.com"
+                required
+                aria-describedby="emailHint emailError"
+              />
+              <div class="field__icon" aria-hidden="true">✉</div>
+            </div>
+            <div class="field__hint" id="emailHint">Use a valid email address.</div>
+            <div class="field__error" id="emailError" role="alert" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="password">Password</label>
+            <div class="field__control">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Your password"
+                required
+                minlength="8"
+                aria-describedby="passwordHint passwordError"
+              />
+              <button
+                class="iconBtn"
+                id="togglePassword"
+                type="button"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <span class="iconBtn__icon" aria-hidden="true">👁</span>
+              </button>
+            </div>
+            <div class="field__hint" id="passwordHint">
+              8+ characters with at least 1 letter and 1 number.
+            </div>
+            <div class="field__error" id="passwordError" role="alert" aria-live="polite"></div>
+          </div>
+
+          <div class="row">
+            <label class="check">
+              <input id="remember" type="checkbox" />
+              <span>Remember me</span>
+            </label>
+            <a class="link" href="#" onclick="return false;">Forgot password?</a>
+          </div>
+
+          <button id="submitBtn" class="cta" type="submit">
+            <span class="cta__text">Sign in</span>
+            <span class="cta__shine" aria-hidden="true"></span>
+          </button>
+
+          <div class="divider" aria-hidden="true">
+            <span>or</span>
+          </div>
+
+          <div class="social">
+            <button class="ghost" type="button" data-provider="google">
+              <span class="ghost__icon" aria-hidden="true">G</span>
+              Continue with Google
+            </button>
+            <button class="ghost" type="button" data-provider="github">
+              <span class="ghost__icon" aria-hidden="true">⌂</span>
+              Continue with GitHub
+            </button>
+          </div>
+
+          <p class="fineprint">
+            New here? <a class="link" href="#" onclick="return false;">Create an account</a>
+          </p>
+        </form>
+
+        <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+      </section>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
